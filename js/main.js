@@ -35,7 +35,11 @@ function cardHTML(m) {
 
 // Draws a list of matches and updates the "Showing X of Y" line
 function renderCards(list) {
-  matchList.innerHTML = list.map(cardHTML).join("");
+  if (list.length === 0) {
+    matchList.innerHTML = `<p class="col-12">No matches found. Try another opponent or category.</p>`;
+  } else {
+    matchList.innerHTML = list.map(cardHTML).join("");
+  }
   countText.textContent = `Showing ${list.length} of ${matches.length} matches`;
 }
 
@@ -75,3 +79,37 @@ themeBtn.addEventListener("click", () => {
   themeBtn.textContent = goDark ? "Light mode" : "Dark mode";
   themeBtn.setAttribute("aria-pressed", goDark);
 });
+
+// Category filter and live search
+
+const searchBox = document.querySelector("#searchBox");
+const filterBtns = document.querySelectorAll(".filter-btn");
+let activeCategory = "All";
+
+// Shows only the matches that fit the chosen category and the search text
+function applyFilters() {
+  const query = searchBox.value.trim().toLowerCase();
+  const list = matches.filter(m => {
+    const inCategory = activeCategory === "All" || m.category === activeCategory;
+    const inSearch = m.opponent.toLowerCase().includes(query);
+    return inCategory && inSearch;
+  });
+  renderCards(list);
+}
+
+// Marks the clicked filter button as active and filters the cards
+for (const btn of filterBtns) {
+  btn.addEventListener("click", () => {
+    activeCategory = btn.dataset.category;
+    for (const b of filterBtns) {
+      const isActive = b === btn;
+      b.classList.toggle("btn-solid", isActive);
+      b.classList.toggle("btn-subtle", !isActive);
+      b.setAttribute("aria-pressed", isActive);
+    }
+    applyFilters();
+  });
+}
+
+// Filters again every time the user types
+searchBox.addEventListener("input", applyFilters);
