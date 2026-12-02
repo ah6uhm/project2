@@ -53,6 +53,13 @@
     object-fit: cover;
 }
 
+/* Saved button turns gold */
+.save-btn.is-saved {
+    --bs-theme-bg: var(--gold);
+    --bs-theme-border: var(--gold);
+    --bs-theme-contrast: var(--navy);
+}
+
 /* Footer: custom Flexbox (no Bootstrap layout classes) */
 .site-footer {
     display: flex;

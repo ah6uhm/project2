@@ -3,8 +3,15 @@
 
 // Cards from data
 
+const savedIds = [];
 const matchList = document.querySelector("#matchList");
 const countText = document.querySelector("#count");
+
+// Builds the Save button, already marked if the match is saved
+function saveButtonHTML(id) {
+  const isSaved = savedIds.includes(id);
+  return `<button type="button" class="btn-solid theme-primary save-btn ${isSaved ? "is-saved" : ""}" data-id="${id}" aria-pressed="${isSaved}">${isSaved ? "Saved" : "Save"}</button>`;
+}
 
 // Builds the HTML for one match card
 function cardHTML(m) {
@@ -19,7 +26,7 @@ function cardHTML(m) {
           <p class="card-text">${m.description}</p>
           <div class="d-flex gap-2 mt-auto">
             <a href="detail.html" class="btn-subtle theme-primary">Details</a>
-            <button type="button" class="btn-solid theme-primary save-btn" data-id="${m.id}" aria-pressed="false">Save</button>
+            ${saveButtonHTML(m.id)}
           </div>
         </div>
       </article>
@@ -33,3 +40,25 @@ function renderCards(list) {
 }
 
 renderCards(matches);
+
+// Saved items counter
+
+const savedCount = document.querySelector("#savedCount");
+
+// Toggles a card's Save button and updates the navbar count
+matchList.addEventListener("click", event => {
+  const btn = event.target.closest(".save-btn");
+  if (!btn) return;
+
+  const id = Number(btn.dataset.id);
+  const isSaved = btn.classList.toggle("is-saved");
+  btn.textContent = isSaved ? "Saved" : "Save";
+  btn.setAttribute("aria-pressed", isSaved);
+
+  if (isSaved) {
+    savedIds.push(id);
+  } else {
+    savedIds.splice(savedIds.indexOf(id), 1);
+  }
+  savedCount.textContent = savedIds.length;
+});
