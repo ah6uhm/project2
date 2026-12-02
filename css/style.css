@@ -1,1 +1,85 @@
+/* Design tokens (same colours as Project 1, match the Figma style guide) */
+:root {
+    --navy: #0b1f3a;
+    --blue: #173a6b;
+    --gold: #f2b705;
+    --red: #c8102e;
+    --light: #f4f4f9;
+    --space: 1rem;
+    --radius: 10px;
 
+    /* Override Bootstrap's primary theme with our blue */
+    --bs-primary-bg: var(--blue);
+    --bs-primary-fg: var(--blue);
+    --bs-primary-fg-emphasis: var(--navy);
+    --bs-primary-border: var(--blue);
+    --bs-primary-focus-ring: var(--gold);
+    --bs-primary-contrast: #ffffff;
+}
+
+/* Gold secondary button (hero "Meet the Champions") */
+.btn-solid.theme-secondary {
+    --bs-theme-bg: var(--gold);
+    --bs-theme-border: var(--gold);
+    --bs-theme-contrast: var(--navy);
+}
+
+/* Navy navbar with a gold line, like Project 1 */
+.navbar {
+    background-color: var(--navy);
+    border-bottom: 4px solid var(--gold);
+}
+
+/* Phone drawer menu in navy too */
+.navbar .drawer {
+    background-color: var(--navy);
+}
+
+/* Hero photo crop (same values as Project 1) */
+.hero-img {
+    height: 24rem;
+    object-fit: cover;
+    object-position: center 23%;
+}
+
+/* Cards: red top border and same-size flags */
+.card {
+    border-top: 4px solid var(--red);
+    border-radius: var(--radius);
+}
+
+.card-flag {
+    height: 10rem;
+    object-fit: cover;
+}
+
+/* Footer: custom Flexbox (no Bootstrap layout classes) */
+.site-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space);
+    background-color: var(--navy);
+    color: whitesmoke;
+    padding: 20px;
+    border-top: 4px solid var(--gold);
+}
+
+.site-footer p {
+    margin: 0;
+}
+
+.site-footer a {
+    color: whitesmoke;
+}
+
+.site-footer a:hover {
+    color: var(--gold);
+}
+
+@media (min-width: 768px) {
+    .site-footer {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+}
