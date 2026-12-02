@@ -62,3 +62,16 @@ matchList.addEventListener("click", event => {
   }
   savedCount.textContent = savedIds.length;
 });
+
+// Dark mode toggle
+
+const themeBtn = document.querySelector("#themeBtn");
+
+// Switches data-bs-theme on <html> between light and dark
+themeBtn.addEventListener("click", () => {
+  const root = document.documentElement;
+  const goDark = root.getAttribute("data-bs-theme") !== "dark";
+  root.setAttribute("data-bs-theme", goDark ? "dark" : "light");
+  themeBtn.textContent = goDark ? "Light mode" : "Dark mode";
+  themeBtn.setAttribute("aria-pressed", goDark);
+});

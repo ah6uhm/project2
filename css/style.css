@@ -10,8 +10,9 @@
 
     /* Override Bootstrap's primary theme with our blue */
     --bs-primary-bg: var(--blue);
-    --bs-primary-fg: var(--blue);
-    --bs-primary-fg-emphasis: var(--navy);
+    /* light-dark(): first colour in light mode, second in dark mode */
+    --bs-primary-fg: light-dark(var(--blue), #c9d6ea);
+    --bs-primary-fg-emphasis: light-dark(var(--navy), #ffffff);
     --bs-primary-border: var(--blue);
     --bs-primary-focus-ring: var(--gold);
     --bs-primary-contrast: #ffffff;
