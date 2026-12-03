@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CCT360 - Project 2 | Champions</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <script type="module" src="js/bootstrap.bundle.min.js"></script>
+    <!-- data.js must load before main.js -->
+    <script src="js/data.js" defer></script>
+    <script src="js/main.js" defer></script>
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+    <!-- Shared navbar (same on all three pages) -->
+    <nav class="navbar md:navbar-expand" data-bs-theme="dark">
+        <div class="container-fluid">
+            <a class="navbar-brand fs-lg" href="index.html">
+                <img src="images/logo.webp" alt="FIFA logo" height="40" class="d-inline-block align-middle me-2">
+            </a>
+            <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon" aria-hidden="true"></span>
+            </button>
+            <dialog class="drawer drawer-end" tabindex="-1" id="navbarNav" aria-labelledby="navbarNavLabel">
+                <div class="drawer-header">
+                    <p class="drawer-title h5" id="navbarNavLabel">Menu</p>
+                    <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
+                </div>
+                <div class="drawer-body">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="detail.html" aria-current="page">Champions</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="contact.html">Contact</a>
+                        </li>
+                    </ul>
+                    <div class="d-flex gap-2 ms-3">
+                        <button type="button" id="themeBtn" class="btn-subtle theme-secondary" aria-pressed="false">Dark mode</button>
+                        <p class="mb-0 align-self-center">Saved: <span id="savedCount">0</span></p>
+                    </div>
+                </div>
+            </dialog>
+        </div>
+    </nav>
+
+    <main>
+
+        <!-- Title + lead -->
+        <section class="container mt-5">
+            <div class="bg-primary fg-contrast-primary p-5 rounded-5">
+                <img src="https://flagcdn.com/w80/es.png" alt="Spain flag" width="48" height="32" class="mb-3">
+                <h1>Spain: World Cup Champions</h1>
+                <p class="fs-lg mb-0">From a goalless opener to a 106th-minute winner in the final, here is how Spain won the 2026 World Cup and climbed to No. 1.</p>
+            </div>
+        </section>
+
+        <div class="container mt-5 pb-5">
+            <div class="row g-4">
+
+                <!-- Main content -->
+                <article class="col-12 md:col-8">
+
+                    <section>
+                        <h2>Final Score</h2>
+                        <div class="d-flex justify-content-around align-items-center bg-1 p-4 rounded-5 text-center">
+                            <div>
+                                <img src="https://flagcdn.com/w80/es.png" alt="Spain flag" width="48" height="32">
+                                <p class="fw-bold mb-0">Spain</p>
+                            </div>
+                            <div>
+                                <p class="fs-3xl fw-bold mb-0">1&ndash;0</p>
+                                <p class="small mb-0">After extra time</p>
+                            </div>
+                            <div>
+                                <img src="https://flagcdn.com/w80/ar.png" alt="Argentina flag" width="48" height="32">
+                                <p class="fw-bold mb-0">Argentina</p>
+                            </div>
+                        </div>
+                        <p class="text-center mt-2">Ferran Torres 106'</p>
+                    </section>
+
+                    <section class="mt-5">
+                        <h2>The Final</h2>
+                        <img src="images/detail.jpg" class="d-block w-100 rounded-5 detail-photo" alt="Spain's team line-up">
+                        <p class="mt-3">The match stayed scoreless through 90 minutes against an Argentina side led by Lionel Messi.</p>
+                        <p id="finalMore">Ferran Torres broke the deadlock in the 106th minute of extra time and was named Player of the Match. The win at MetLife Stadium, in front of 80,663 fans, gave Spain its second World Cup title.</p>
+                    </section>
+
+                    <section class="mt-5">
+                        <h2>The Road to the Final</h2>
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Stage</th>
+                                    <th scope="col">Opponent</th>
+                                    <th scope="col">Score</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Group H</td><td>Cape Verde</td><td>0&ndash;0</td></tr>
+                                <tr><td>Group H</td><td>Saudi Arabia</td><td>4&ndash;0</td></tr>
+                                <tr><td>Group H</td><td>Uruguay</td><td>1&ndash;0</td></tr>
+                                <tr><td>Round of 32</td><td>Austria</td><td>3&ndash;0</td></tr>
+                                <tr><td>Round of 16</td><td>Portugal</td><td>1&ndash;0</td></tr>
+                                <tr><td>Quarterfinal</td><td>Belgium</td><td>2&ndash;1</td></tr>
+                                <tr><td>Semifinal</td><td>France</td><td>2&ndash;0</td></tr>
+                                <tr class="fw-bold"><td>Final</td><td>Argentina</td><td>1&ndash;0 (aet)</td></tr>
+                            </tbody>
+                        </table>
+                    </section>
+
+                    <section class="mt-5">
+                        <h2>Rankings Impact</h2>
+                        <p>The day after the final, Spain overtook Argentina to become world No. 1. In the October update it leads with 2011.57 points, the only team above 2000, after Nations League wins that included England and Croatia.</p>
+                    </section>
+
+                    <section class="mt-5">
+                        <h2>FAQ</h2>
+                        <div class="accordion">
+                            <details class="accordion-item">
+                                <summary class="accordion-header">
+                                    Who scored the winning goal in the final?
+                                    <svg class="accordion-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 5 6 6 6-6"/></svg>
+                                </summary>
+                                <div class="accordion-body">
+                                    <p>Ferran Torres, in the 106th minute of extra time. He was also named Player of the Match.</p>
+                                </div>
+                            </details>
+                            <details class="accordion-item">
+                                <summary class="accordion-header">
+                                    Who won the Golden Ball and Golden Glove?
+                                    <svg class="accordion-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 5 6 6 6-6"/></svg>
+                                </summary>
+                                <div class="accordion-body">
+                                    <p>Rodri won the Golden Ball as the best player, and Unai Sim&oacute;n won the Golden Glove as the best goalkeeper.</p>
+                                </div>
+                            </details>
+                            <details class="accordion-item">
+                                <summary class="accordion-header">
+                                    Which team scored against Spain?
+                                    <svg class="accordion-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 5 6 6 6-6"/></svg>
+                                </summary>
+                                <div class="accordion-body">
+                                    <p>Only Belgium, in Spain's 2&ndash;1 quarterfinal win. Spain kept a clean sheet in the other seven matches.</p>
+                                </div>
+                            </details>
+                        </div>
+                    </section>
+                </article>
+
+                <!-- Sidebar -->
+                <aside class="col-12 md:col-4">
+                    <div class="meta-sidebar p-4 rounded-5">
+                        <h2>Team Details</h2>
+                        <dl class="meta-list">
+                            <dt>Date</dt><dd>19 Jul 2026</dd>
+                            <dt>Category</dt><dd>World Cup Final</dd>
+                            <dt>Venue</dt><dd>MetLife Stadium, New Jersey</dd>
+                            <dt>World Ranking</dt><dd>1st (2011.57)</dd>
+                            <dt>Golden Ball</dt><dd>Rodri</dd>
+                            <dt>Golden Glove</dt><dd>Unai Sim&oacute;n</dd>
+                            <dt>Player of the Match</dt><dd>Ferran Torres</dd>
+                        </dl>
+
+                        <h2 class="mt-4">Tournament at a Glance</h2>
+                        <!-- Custom CSS Grid (no Bootstrap layout classes) -->
+                        <div class="stat-grid">
+                            <div class="stat"><span class="stat-number">8</span><span class="stat-label">Matches</span></div>
+                            <div class="stat"><span class="stat-number">14</span><span class="stat-label">Goals scored</span></div>
+                            <div class="stat"><span class="stat-number">1</span><span class="stat-label">Goal conceded</span></div>
+                            <div class="stat"><span class="stat-number">7</span><span class="stat-label">Clean sheets</span></div>
+                        </div>
+                    </div>
+                </aside>
+
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Shared footer (custom Flexbox in style.css, no Bootstrap layout classes) -->
+    <footer class="site-footer mt-auto">
+        <p>&copy; CCT360 Project 2</p>
+        <p>Sources: <a href="https://en.wikipedia.org/wiki/2026_FIFA_World_Cup_final">Wikipedia</a> &middot; <a href="https://inside.fifa.com/fifa-rankings/world-ranking/men">Official FIFA Page</a> &middot; <a href="https://github.com/ah6uhm/project2">GitHub</a></p>
+    </footer>
+
+</body>
+</html>

@@ -61,6 +61,53 @@
     --bs-theme-contrast: var(--navy);
 }
 
+/* Detail page: photo crop */
+.detail-photo {
+    height: 24rem;
+    object-fit: cover;
+}
+
+/* Detail page: blue sidebar like Project 1 */
+.meta-sidebar {
+    background-color: var(--blue);
+    color: #ffffff;
+    border-top: 4px solid var(--gold);
+}
+
+.meta-list dt {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    color: #c9d6ea;
+}
+
+.meta-list dd {
+    font-weight: bold;
+    margin-bottom: 0.75rem;
+}
+
+/* Detail page: stats block, custom CSS Grid (no Bootstrap layout classes) */
+.stat-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space);
+}
+
+.stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: var(--space);
+    border-radius: var(--radius);
+    border-top: 4px solid var(--gold);
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+.stat-number {
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--gold);
+}
+
 /* Footer: custom Flexbox (no Bootstrap layout classes) */
 .site-footer {
     display: flex;
