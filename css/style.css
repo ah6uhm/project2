@@ -108,6 +108,21 @@
     color: var(--gold);
 }
 
+/* Contact page: keep the form a readable width */
+.contact-wrap {
+    max-width: 50rem;
+    margin: 0 auto;
+}
+
+/* Contact page: confirmation message */
+.confirm-box {
+    padding: var(--space);
+    border-radius: var(--radius);
+    border-left: 6px solid var(--gold);
+    background-color: light-dark(#fff6d6, #2b2a1f);
+    font-weight: bold;
+}
+
 /* Footer: custom Flexbox (no Bootstrap layout classes) */
 .site-footer {
     display: flex;

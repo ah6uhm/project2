@@ -135,3 +135,93 @@ if (readMoreBtn) {
     readMoreBtn.setAttribute("aria-expanded", !isHidden);
   });
 }
+
+// Contact form: live character counter
+
+const message = document.querySelector("#message");
+const charCount = document.querySelector("#charCount");
+
+// Updates "X / 500 characters" as the user types
+function updateCharCount() {
+  charCount.textContent = `${message.value.length} / ${message.maxLength} characters`;
+}
+
+if (message) {
+  message.addEventListener("input", updateCharCount);
+}
+
+// Contact form: validation and confirmation (same pattern as Week 11)
+
+const form = document.querySelector("#contactForm");
+
+// Marks a field as invalid and shows its message
+function showError(input, text) {
+  input.classList.add("is-invalid");
+  document.querySelector(`#${input.id}Feedback`).textContent = text;
+}
+
+// Removes the error from a field
+function clearError(input) {
+  input.classList.remove("is-invalid");
+  document.querySelector(`#${input.id}Feedback`).textContent = "";
+}
+
+// Checks one field and returns true if it is valid
+function checkField(input) {
+  clearError(input);
+  if (input.validity.valueMissing) {
+    if (input.type === "checkbox") {
+      showError(input, "Please tick this box.");
+    } else if (input.tagName === "SELECT") {
+      showError(input, "Please choose a topic.");
+    } else {
+      showError(input, "This field is required.");
+    }
+    return false;
+  }
+  if (input.validity.typeMismatch) {
+    showError(input, "Enter a valid email address.");
+    return false;
+  }
+  if (input.validity.tooShort) {
+    showError(input, `Please write at least ${input.minLength} characters.`);
+    return false;
+  }
+  return true;
+}
+
+if (form) {
+  const confirmBox = document.querySelector("#confirmBox");
+
+  // Checks every required field when Send is pressed
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    let allGood = true;
+    for (const field of form.querySelectorAll("[required]")) {
+      if (!checkField(field)) allGood = false;
+    }
+    if (!allGood) {
+      form.querySelector(".is-invalid").focus();
+      return;
+    }
+    const firstName = document.querySelector("#firstName");
+    confirmBox.textContent = `Thanks, ${firstName.value}! We will reply soon.`;
+    confirmBox.classList.remove("d-none");
+    form.reset();
+    updateCharCount();
+  });
+
+  // Re-checks a field as soon as the user fixes it
+  form.addEventListener("input", event => {
+    if (event.target.classList.contains("is-invalid")) {
+      checkField(event.target);
+    }
+  });
+
+  // Selects and checkboxes fire "change", not always "input"
+  form.addEventListener("change", event => {
+    if (event.target.classList.contains("is-invalid")) {
+      checkField(event.target);
+    }
+  });
+}
