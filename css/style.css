@@ -380,6 +380,28 @@ body {
 /* Detail page ---------------------------- */
 
 
+/* Design page ---------------------------- */
+
+/* Figma embed fills the box width */
+.figma-embed iframe {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    border: 1px solid light-dark(#dcdfe6, #2c313a);
+    border-radius: var(--radius);
+}
+
+/* Frame screenshots */
+.design-shot {
+    max-height: 24rem;
+    object-fit: cover;
+    object-position: top;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+/* Design page ---------------------------- */
+
+
 /* Contact page ---------------------------- */
 
 /* Confirmation message */
