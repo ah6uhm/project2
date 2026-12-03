@@ -10,17 +10,17 @@ const countText = document.querySelector("#count");
 // Builds the Save button, already marked if the match is saved
 function saveButtonHTML(id) {
   const isSaved = savedIds.includes(id);
-  return `<button type="button" class="btn-solid theme-primary save-btn ${isSaved ? "is-saved" : ""}" data-id="${id}" aria-pressed="${isSaved}">${isSaved ? "Saved" : "Save"}</button>`;
+  return `<button type="button" class="btn-solid theme-secondary save-btn ${isSaved ? "is-saved" : ""}" data-id="${id}" aria-pressed="${isSaved}">${isSaved ? "Saved" : "Save"}</button>`;
 }
 
 // Builds the HTML for one match card
 function cardHTML(m) {
   return `
-    <div class="col-12 md:col-6 lg:col-3">
+    <div class="col-12 md:col-6 lg:col-4 xl:col-3">
       <article class="card h-100">
         <img src="${m.image}" class="card-img-top card-flag" alt="${m.opponent} flag">
         <div class="card-body d-flex flex-column">
-          <p class="mb-1">${m.stage}</p>
+          <p class="mb-1 stage">${m.stage}</p>
           <h3 class="card-title">${m.title}</h3>
           <p class="fs-lg fw-bold">${m.score}</p>
           <p class="card-text">${m.description}</p>
@@ -50,7 +50,8 @@ if (matchList) {
 
 // Saved items counter
 
-const savedCount = document.querySelector("#savedCount");
+// Every "Saved: 0" on the page (navbar badge + the one by the filters)
+const savedCounts = document.querySelectorAll(".saved-count");
 
 // Toggles a card's Save button and updates the navbar count
 if (matchList) {
@@ -68,20 +69,26 @@ if (matchList) {
     } else {
       savedIds.splice(savedIds.indexOf(id), 1);
     }
-    savedCount.textContent = savedIds.length;
+    for (const el of savedCounts) {
+      el.textContent = savedIds.length;
+    }
   });
 }
 
 // Dark mode toggle
 
 const themeBtn = document.querySelector("#themeBtn");
+const themeLabel = document.querySelector("#themeLabel");
 
 // Switches data-bs-theme on <html> between light and dark
 themeBtn.addEventListener("click", () => {
   const root = document.documentElement;
   const goDark = root.getAttribute("data-bs-theme") !== "dark";
   root.setAttribute("data-bs-theme", goDark ? "dark" : "light");
-  themeBtn.textContent = goDark ? "Light mode" : "Dark mode";
+  // Show the sun in dark mode (click for light), the moon in light mode
+  themeBtn.querySelector(".icon-moon").classList.toggle("d-none", goDark);
+  themeBtn.querySelector(".icon-sun").classList.toggle("d-none", !goDark);
+  themeLabel.textContent = goDark ? "Light mode" : "Dark mode";
   themeBtn.setAttribute("aria-pressed", goDark);
 });
 

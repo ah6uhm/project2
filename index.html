@@ -33,15 +33,19 @@
                             <a class="nav-link active" href="index.html" aria-current="page">Home</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="detail.html">Champions</a>
+                            <a class="nav-link" href="detail.html">Matches &amp; Stats</a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link" href="contact.html">Contact</a>
                         </li>
                     </ul>
-                    <div class="d-flex gap-2 ms-3">
-                        <button type="button" id="themeBtn" class="btn-subtle theme-secondary" aria-pressed="false">Dark mode</button>
-                        <p class="mb-0 align-self-center">Saved: <span id="savedCount">0</span></p>
+                    <div class="d-flex align-items-center gap-3 ms-3">
+                        <button type="button" id="themeBtn" class="btn-icon btn-text theme-btn" aria-pressed="false">
+                            <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M6 .278a.77.77 0 0 1 .08.858 7.2 7.2 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277q.792-.001 1.533-.16a.79.79 0 0 1 .81.316.73.73 0 0 1-.031.893A8.35 8.35 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.75.75 0 0 1 6 .278"/></svg>
+                            <svg class="icon-sun d-none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0m0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13m8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5M3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8m10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0m-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0m9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707M4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708"/></svg>
+                            <span class="visually-hidden" id="themeLabel">Dark mode</span>
+                        </button>
+                        <span class="saved-badge">Saved: <span class="saved-count">0</span></span>
                     </div>
                 </div>
             </dialog>
@@ -50,38 +54,113 @@
 
     <main>
 
-        <!-- Hero -->
-        <section class="container mt-5">
-            <img src="images/hero.jpg" class="d-block w-100 rounded-top-5 hero-img" alt="Spain's players celebrating with the World Cup trophy">
-            <div class="bg-primary fg-contrast-primary p-5 rounded-bottom-5">
-                <h1>Spain Crowned Champions, and Now No. 1</h1>
-                <p>Eight matches, seven wins, one goal conceded. Relive every step of Spain's 2026 World Cup.</p>
-                <a class="btn-solid theme-secondary" href="detail.html">Meet the Champions</a>
+        <!-- Hero: banner (2fr) + ranking sidebar (1fr), like Project 1 -->
+        <section class="page-wrap page-narrow mt-5">
+            <div class="row g-4">
+                <article class="col-12 lg:col-8">
+                    <div class="hero-banner h-100">
+                        <img src="images/hero.jpg" class="d-block hero-img" alt="Spain's players celebrating with the World Cup trophy">
+                        <h1><img class="flag flag-large me-2" src="https://flagcdn.com/w80/es.png" alt="Spain flag">Spain Crowned Champions, and Now No. 1</h1>
+                        <p>Spain beat Argentina 1&ndash;0 in extra time to win the 2026 World Cup, then took over the top spot in the world rankings.</p>
+                        <a class="btn-solid theme-secondary fw-bold" href="detail.html">Meet the Champions</a>
+                    </div>
+                </article>
+
+                <aside class="col-12 lg:col-4">
+                    <div class="box h-100">
+                        <h2>Men's World Ranking</h2>
+                        <table class="table rank-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Rank</th>
+                                    <th scope="col">Team</th>
+                                    <th scope="col">Points</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="top">
+                                    <td>1</td>
+                                    <td><img class="flag" src="https://flagcdn.com/w80/es.png" alt="Spain flag">Spain</td>
+                                    <td>2011.57</td>
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td><img class="flag" src="https://flagcdn.com/w80/ar.png" alt="Argentina flag">Argentina</td>
+                                    <td>1972.80</td>
+                                </tr>
+                                <tr>
+                                    <td>3</td>
+                                    <td><img class="flag" src="https://flagcdn.com/w80/fr.png" alt="France flag">France</td>
+                                    <td>1958.86</td>
+                                </tr>
+                                <tr>
+                                    <td>4</td>
+                                    <td><img class="flag" src="https://flagcdn.com/w80/gb-eng.png" alt="England flag">England</td>
+                                    <td>1925.59</td>
+                                </tr>
+                                <tr>
+                                    <td>5</td>
+                                    <td><img class="flag" src="https://flagcdn.com/w80/pt.png" alt="Portugal flag">Portugal</td>
+                                    <td>1807.69</td>
+                                </tr>
+                                <tr>
+                                    <td>6</td>
+                                    <td><img class="flag" src="https://flagcdn.com/w80/br.png" alt="Brazil flag">Brazil</td>
+                                    <td>1806.51</td>
+                                </tr>
+                                <tr>
+                                    <td>7</td>
+                                    <td><img class="flag" src="https://flagcdn.com/w80/ma.png" alt="Morocco flag">Morocco</td>
+                                    <td>1805.34</td>
+                                </tr>
+                                <tr>
+                                    <td>8</td>
+                                    <td><img class="flag" src="https://flagcdn.com/w80/be.png" alt="Belgium flag">Belgium</td>
+                                    <td>1779.17</td>
+                                </tr>
+                                <tr>
+                                    <td>9</td>
+                                    <td><img class="flag" src="https://flagcdn.com/w80/nl.png" alt="Netherlands flag">Netherlands</td>
+                                    <td>1778.61</td>
+                                </tr>
+                                <tr>
+                                    <td>10</td>
+                                    <td><img class="flag" src="https://flagcdn.com/w80/mx.png" alt="Mexico flag">Mexico</td>
+                                    <td>1738.48</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <a class="aside-link" href="detail.html">Show full rankings</a>
+                    </div>
+                </aside>
             </div>
         </section>
 
         <!-- Filter bar + cards -->
-        <section class="container mt-5 pb-5">
-            <h2>Spain's Road to the Title</h2>
+        <section class="page-wrap page-narrow mt-5 pt-3 pb-5">
+            <div class="section-box">
+                <h2>Spain's Road to the Title</h2>
 
-            <div class="row g-3 my-3">
-                <div class="col-12 md:col-6">
-                    <label for="searchBox" class="form-label">Search by opponent</label>
-                    <input type="search" id="searchBox" class="form-control" placeholder="e.g. France">
+                <div class="row g-3 my-3">
+                    <div class="col-12 md:col-6">
+                        <label for="searchBox" class="form-label">Search by opponent</label>
+                        <input type="search" id="searchBox" class="form-control" placeholder="e.g. France">
+                    </div>
                 </div>
+
+                <div class="d-flex flex-wrap gap-2 mb-3" id="filters">
+                    <button type="button" class="btn-solid theme-primary filter-btn" data-category="All" aria-pressed="true">All</button>
+                    <button type="button" class="btn-subtle theme-primary filter-btn" data-category="Group Stage" aria-pressed="false">Group Stage</button>
+                    <button type="button" class="btn-subtle theme-primary filter-btn" data-category="Knockout" aria-pressed="false">Knockout</button>
+                    <button type="button" class="btn-subtle theme-primary filter-btn" data-category="Final" aria-pressed="false">Final</button>
+                </div>
+
+                <p id="count" class="mb-1" role="status" aria-live="polite">Showing 8 of 8 matches</p>
+                <p>Saved: <span class="saved-count">0</span></p>
+
+                <!-- JavaScript draws the match cards here. Leave it empty. -->
+                <div class="row g-9" id="matchList"></div>
             </div>
-
-            <div class="d-flex flex-wrap gap-2 mb-3" id="filters">
-                <button type="button" class="btn-solid theme-primary filter-btn" data-category="All" aria-pressed="true">All</button>
-                <button type="button" class="btn-subtle theme-primary filter-btn" data-category="Group Stage" aria-pressed="false">Group Stage</button>
-                <button type="button" class="btn-subtle theme-primary filter-btn" data-category="Knockout" aria-pressed="false">Knockout</button>
-                <button type="button" class="btn-subtle theme-primary filter-btn" data-category="Final" aria-pressed="false">Final</button>
-            </div>
-
-            <p id="count" role="status" aria-live="polite">Showing 8 of 8 matches</p>
-
-            <!-- JavaScript draws the match cards here. Leave it empty. -->
-            <div class="row g-4" id="matchList"></div>
         </section>
 
     </main>

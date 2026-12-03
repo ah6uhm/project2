@@ -1,3 +1,5 @@
+/* Both pages ---------------------------- */
+
 /* Design tokens (same colours as Project 1, match the Figma style guide) */
 :root {
     --navy: #0b1f3a;
@@ -5,8 +7,11 @@
     --gold: #f2b705;
     --red: #c8102e;
     --light: #f4f4f9;
+    --grey: #e6e8ec;
+    --silver: #c0c4cc;
     --space: 1rem;
     --radius: 10px;
+    --shadow: 0 2px 6px rgba(0, 0, 0, .6);
 
     /* Override Bootstrap's primary theme with our blue */
     --bs-primary-bg: var(--blue);
@@ -16,6 +21,28 @@
     --bs-primary-border: var(--blue);
     --bs-primary-focus-ring: var(--gold);
     --bs-primary-contrast: #ffffff;
+
+    /* Bootstrap reserves space for a scrollbar even on short pages,
+       which left a white strip beside the footer on the contact page */
+    scrollbar-gutter: auto;
+}
+
+/* Light grey page like Project 1 */
+body {
+    background-color: light-dark(var(--light), #101317);
+}
+
+/* Page side margins (all pages) */
+.page-wrap {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+}
+
+/* Home page only: a bit narrower on very wide screens, between Lab 6 and full width */
+.page-narrow {
+    max-width: 1700px;
+    margin-left: auto;
+    margin-right: auto;
 }
 
 /* Gold secondary button (hero "Meet the Champions") */
@@ -36,90 +63,54 @@
     background-color: var(--navy);
 }
 
-/* Hero photo crop (same values as Project 1) */
-.hero-img {
-    height: 24rem;
-    object-fit: cover;
-    object-position: center 23%;
-}
-
-/* Cards: red top border and same-size flags */
-.card {
-    border-top: 4px solid var(--red);
-    border-radius: var(--radius);
-}
-
-.card-flag {
-    height: 10rem;
-    object-fit: cover;
-}
-
-/* Saved button turns gold */
-.save-btn.is-saved {
-    --bs-theme-bg: var(--gold);
-    --bs-theme-border: var(--gold);
-    --bs-theme-contrast: var(--navy);
-}
-
-/* Detail page: photo crop */
-.detail-photo {
-    height: 24rem;
-    object-fit: cover;
-}
-
-/* Detail page: blue sidebar like Project 1 */
-.meta-sidebar {
-    background-color: var(--blue);
+/* Dark mode button: moon / sun icon */
+.theme-btn {
     color: #ffffff;
-    border-top: 4px solid var(--gold);
 }
 
-.meta-list dt {
-    font-size: 0.8rem;
-    text-transform: uppercase;
-    color: #c9d6ea;
+.theme-btn svg {
+    width: 1.25rem;
+    height: 1.25rem;
 }
 
-.meta-list dd {
+/* Saved badge in the navbar */
+.saved-badge {
+    background-color: var(--gold);
+    color: var(--navy);
     font-weight: bold;
-    margin-bottom: 0.75rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
 }
 
-/* Detail page: stats block, custom CSS Grid (no Bootstrap layout classes) */
-.stat-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: var(--space);
+/* Flags */
+.flag {
+    width: 24px;
+    height: 16px;
+    margin-right: 8px;
+    vertical-align: middle;
 }
 
-.stat {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: var(--space);
+.flag-large {
+    width: 48px;
+    height: 32px;
+}
+
+/* White content boxes with a gold top line (all pages) */
+.box {
+    background-color: light-dark(#ffffff, #1c2027);
+    padding: 20px;
     border-radius: var(--radius);
     border-top: 4px solid var(--gold);
-    background-color: rgba(255, 255, 255, 0.12);
+    box-shadow: var(--shadow);
 }
 
-.stat-number {
-    font-size: 2rem;
-    font-weight: bold;
-    color: var(--gold);
+/* Ranking and results tables */
+.rank-table th {
+    background-color: light-dark(var(--light), #262b33);
 }
 
-/* Contact page: keep the form a readable width */
-.contact-wrap {
-    max-width: 50rem;
-    margin: 0 auto;
-}
-
-/* Contact page: confirmation message */
-.confirm-box {
-    padding: var(--space);
-    border-radius: var(--radius);
-    border-left: 6px solid var(--gold);
-    background-color: light-dark(#fff6d6, #2b2a1f);
+.rank-table .top td {
+    background-color: light-dark(#fff6d6, #3a3320);
     font-weight: bold;
 }
 
@@ -141,10 +132,12 @@
 
 .site-footer a {
     color: whitesmoke;
+    text-decoration: none;
 }
 
 .site-footer a:hover {
     color: var(--gold);
+    text-decoration: underline;
 }
 
 @media (min-width: 768px) {
@@ -153,3 +146,249 @@
         justify-content: space-between;
     }
 }
+
+/* Both pages ---------------------------- */
+
+
+/* Home page ---------------------------- */
+
+/* Hero banner (same look as Project 1) */
+.hero-banner {
+    background-color: var(--blue);
+    color: #ffffff;
+    padding: 2rem;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.hero-img {
+    width: 100%;
+    height: 14rem;
+    object-fit: cover;
+    object-position: center 25%;
+    border-radius: var(--radius);
+    margin-bottom: var(--space);
+}
+
+.aside-link {
+    color: light-dark(#901025, #ff8a9a);
+    font-weight: bold;
+}
+
+/* Road to the Title: light box that groups the filters and cards */
+.section-box {
+    padding: 1.5rem;
+    border-radius: var(--radius);
+    border: 1px solid light-dark(#dcdfe6, #2c313a);
+    background-color: light-dark(rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.03));
+}
+
+/* Cards: full flag on top, navy body with a gold border */
+.card {
+    border: none;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+.card-body {
+    background-color: var(--navy);
+    color: #ffffff;
+    border: 2px solid var(--gold);
+    border-top: none;
+    border-radius: 0 0 var(--radius) var(--radius);
+}
+
+.card-body .stage {
+    color: var(--gold);
+    font-weight: bold;
+}
+
+/* Flags keep their real 3:2 shape so they are not squashed */
+.card-flag {
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    /* thin, soft border around the flag (much lighter than the gold) */
+    border: 1px solid light-dark(#d9dce3, #3a3f47);
+    border-bottom: none;
+}
+
+/* Save button is gold; once saved it turns white */
+.save-btn.is-saved {
+    --bs-theme-bg: #ffffff;
+    --bs-theme-border: #ffffff;
+    --bs-theme-contrast: var(--navy);
+}
+
+@media (min-width: 768px) {
+    .hero-banner {
+        background-image: linear-gradient(rgba(11, 31, 58, 0.6), rgba(11, 31, 58, 0.9)), url("../images/hero.jpg");
+        background-size: cover;
+        background-position: center 28%;
+    }
+
+    .hero-img {
+        height: 24rem;
+        object-position: center 23%;
+    }
+}
+
+/* Home page ---------------------------- */
+
+
+/* Detail page ---------------------------- */
+
+/* Hero */
+.detail-hero {
+    background-color: var(--blue);
+    color: #ffffff;
+    padding: 2rem;
+    border-radius: var(--radius);
+    border-left: 8px solid var(--gold);
+    box-shadow: var(--shadow);
+}
+
+.chip {
+    background-color: var(--gold);
+    color: var(--navy);
+    font-size: 14px;
+    font-weight: bold;
+    padding: 0.25rem 0.9rem;
+    border-radius: 999px;
+}
+
+/* Scoreboard */
+.scoreboard {
+    background-color: var(--navy);
+    color: #ffffff;
+    border-radius: var(--radius);
+}
+
+.score {
+    font-size: 48px;
+    font-weight: bold;
+    color: var(--gold);
+    line-height: 1.2;
+}
+
+/* Tournament at a Glance: custom CSS Grid (no Bootstrap layout classes) */
+.stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: var(--space);
+}
+
+.stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: var(--space);
+    background-color: light-dark(var(--light), #262b33);
+    border-top: 4px solid var(--red);
+    border-radius: var(--radius);
+}
+
+.stat-number {
+    font-size: 36px;
+    font-weight: bold;
+    color: light-dark(var(--navy), #ffffff);
+    line-height: 1.2;
+}
+
+.stat-label {
+    font-size: 14px;
+}
+
+/* Result badges (W / D) */
+.result {
+    display: inline-block;
+    width: 1.75rem;
+    text-align: center;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: bold;
+    color: #ffffff;
+}
+
+.win { background-color: #2e7d32; }
+.draw { background-color: #757575; }
+
+/* Photo: shown whole, no cropping */
+.detail-photo {
+    height: auto;
+}
+
+/* Blue sidebar like Project 1 */
+.meta-sidebar {
+    background-color: var(--blue);
+    color: #ffffff;
+}
+
+.info-row {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.info-label {
+    font-size: 13px;
+    color: #c9d6ea;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.info-value {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* Award winner rows: icon + text side by side */
+.player {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem;
+    margin-top: 0.5rem;
+    border-radius: var(--radius);
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+.player-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 3rem;
+    height: 3rem;
+    font-size: 24px;
+    background-color: #fff6d6;
+    border-radius: 50%;
+}
+
+@media (min-width: 768px) {
+    .detail-hero {
+        background-image: linear-gradient(rgba(11, 31, 58, 0.75), rgba(11, 31, 58, 0.92)), url("../images/hero.jpg");
+        background-size: cover;
+        background-position: center 30%;
+    }
+
+    .meta-sidebar {
+        position: sticky;
+        top: 1rem;
+    }
+}
+
+/* Detail page ---------------------------- */
+
+
+/* Contact page ---------------------------- */
+
+/* Confirmation message */
+.confirm-box {
+    padding: var(--space);
+    border-radius: var(--radius);
+    border-left: 6px solid var(--gold);
+    background-color: light-dark(#fff6d6, #3a3320);
+    font-weight: bold;
+}
+
+/* Contact page ---------------------------- */
