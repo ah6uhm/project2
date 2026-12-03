@@ -43,29 +43,34 @@ function renderCards(list) {
   countText.textContent = `Showing ${list.length} of ${matches.length} matches`;
 }
 
-renderCards(matches);
+// Only the home page has the cards area
+if (matchList) {
+  renderCards(matches);
+}
 
 // Saved items counter
 
 const savedCount = document.querySelector("#savedCount");
 
 // Toggles a card's Save button and updates the navbar count
-matchList.addEventListener("click", event => {
-  const btn = event.target.closest(".save-btn");
-  if (!btn) return;
+if (matchList) {
+  matchList.addEventListener("click", event => {
+    const btn = event.target.closest(".save-btn");
+    if (!btn) return;
 
-  const id = Number(btn.dataset.id);
-  const isSaved = btn.classList.toggle("is-saved");
-  btn.textContent = isSaved ? "Saved" : "Save";
-  btn.setAttribute("aria-pressed", isSaved);
+    const id = Number(btn.dataset.id);
+    const isSaved = btn.classList.toggle("is-saved");
+    btn.textContent = isSaved ? "Saved" : "Save";
+    btn.setAttribute("aria-pressed", isSaved);
 
-  if (isSaved) {
-    savedIds.push(id);
-  } else {
-    savedIds.splice(savedIds.indexOf(id), 1);
-  }
-  savedCount.textContent = savedIds.length;
-});
+    if (isSaved) {
+      savedIds.push(id);
+    } else {
+      savedIds.splice(savedIds.indexOf(id), 1);
+    }
+    savedCount.textContent = savedIds.length;
+  });
+}
 
 // Dark mode toggle
 
@@ -98,6 +103,7 @@ function applyFilters() {
 }
 
 // Marks the clicked filter button as active and filters the cards
+// (filterBtns is empty on pages without filters, so this loop does nothing there)
 for (const btn of filterBtns) {
   btn.addEventListener("click", () => {
     activeCategory = btn.dataset.category;
@@ -112,4 +118,20 @@ for (const btn of filterBtns) {
 }
 
 // Filters again every time the user types
-searchBox.addEventListener("input", applyFilters);
+if (searchBox) {
+  searchBox.addEventListener("input", applyFilters);
+}
+
+// Read more / Show less (detail page)
+
+const readMoreBtn = document.querySelector("#readMoreBtn");
+const finalMore = document.querySelector("#finalMore");
+
+// Shows or hides the rest of "The Final" story
+if (readMoreBtn) {
+  readMoreBtn.addEventListener("click", () => {
+    const isHidden = finalMore.toggleAttribute("hidden");
+    readMoreBtn.textContent = isHidden ? "Read more" : "Show less";
+    readMoreBtn.setAttribute("aria-expanded", !isHidden);
+  });
+}
